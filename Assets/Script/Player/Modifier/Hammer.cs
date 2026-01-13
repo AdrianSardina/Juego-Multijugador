@@ -11,25 +11,9 @@ public class Hammer : Modifier
     float range;
     public float speed;
 
-
-    public override void Use()
+    public Hammer(PlayerScript p)
     {
-        if (isUsable)
-        {
-            GameObject hammer = Instantiate(projectilePrefab, player.transform.position, Quaternion.identity);
-            Debug.Log("Use martillo de thormenta");
-            StartCoroutine(SetCooldown());
-        }
-        else 
-        {
-            Debug.Log("Habilidad en cooldown");
-        }
-       
-    }
-    
-    void Start()
-    {
-        player = GetComponent<PlayerScript>();
+        this.player = p;
         damage = 3;
         id = 1;
         timer = 0;
@@ -38,6 +22,23 @@ public class Hammer : Modifier
         cooldown = 15;
         isUsable = true;
     }
+
+    public override void Use()
+    {
+        if (isUsable)
+        {
+           
+            Debug.Log("Use martillo de thormenta");
+            player.StartCoroutine(SetCooldown());
+        }
+        else 
+        {
+            Debug.Log("Habilidad en cooldown");
+        }
+       
+    }
+    
+    
 
     
     

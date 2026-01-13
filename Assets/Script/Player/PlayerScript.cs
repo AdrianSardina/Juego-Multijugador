@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Look))]
+[RequireComponent(typeof(Rigidbody))]
 public class PlayerScript : MonoBehaviour
 {
     public enum State
@@ -11,6 +13,8 @@ public class PlayerScript : MonoBehaviour
     }
     public State currentState;
     public Camera camera;
+    public float baseSpeed;
+    public float currentSpeed;
     Rigidbody rb;
     MovementType movementType;
     Look lookScript;
@@ -22,6 +26,8 @@ public class PlayerScript : MonoBehaviour
    
     private void Start()
     {
+        baseSpeed = 7f;
+        currentSpeed = baseSpeed;
         useMod = InputSystem.actions.FindAction("UseMod");
         currentState = State.idle;
         lookScript = GetComponent<Look>();
@@ -31,9 +37,9 @@ public class PlayerScript : MonoBehaviour
         maxHp = 10;
         currentHp = maxHp;
         team = "escapista";
-        movementType = new Walk(camera.transform,rb,2);
-        currentMod = gameObject.AddComponent<Hammer>();
-       
+        movementType = new Walk(camera.transform,rb);
+        currentMod = new Berserker(this); 
+
 
     }
     public void TakeDamage(int damage) 
@@ -42,6 +48,7 @@ public class PlayerScript : MonoBehaviour
         if (currentHp <= 0) 
         {
             Debug.Log("Player muerto");
+            
         } 
     }
     private void Update()
@@ -54,7 +61,7 @@ public class PlayerScript : MonoBehaviour
         else 
         {
             lookScript.Looking();
-            movementType.Move();
+            movementType.Move(currentSpeed);
             if (movementType.IsMoving())
             { 
              currentState = State.moving;

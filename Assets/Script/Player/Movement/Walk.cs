@@ -7,15 +7,14 @@ public class Walk : MovementType
     Rigidbody rb;
     Vector3 input= new Vector3(0,0,0);
     InputAction move;
-    public Walk(Transform camTransform, Rigidbody rigidbody, int walkSpeed)
+    public Walk(Transform camTransform, Rigidbody rigidbody)
     {
         cameraTransform = camTransform;
-        rb = rigidbody;
-        speed = walkSpeed;
+        rb = rigidbody;      
         canMove = true;
         move = InputSystem.actions.FindAction("Move");
     }
-    public override void Move()
+    public override void Move(float speed)
     {
         input.x = move.ReadValue<Vector2>().x;
         input.z = move.ReadValue<Vector2>().y;

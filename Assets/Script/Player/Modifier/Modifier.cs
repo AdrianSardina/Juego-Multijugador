@@ -3,7 +3,7 @@ using UnityEngine;
 
 
 //Clase base para los modificadores que pueden tener los jugadores
-public abstract class Modifier : MonoBehaviour
+public abstract class Modifier 
 {
     public PlayerScript player;
     public string modName;
@@ -30,8 +30,7 @@ public abstract class Modifier : MonoBehaviour
     {
         if (isUsable)
         {
-            Use();
-            StartCoroutine(SetCooldown());
+            Use();          
         }
         else
         {
