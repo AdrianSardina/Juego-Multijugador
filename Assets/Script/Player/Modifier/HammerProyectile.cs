@@ -7,13 +7,15 @@ public class HammerProyectile : MonoBehaviour
 {
     
     public PlayerScript player;
-    public Vector3 target;
+    public Vector3 target;   
+    public Hammer hammer;
+    GameObject model;
     HashSet<PlayerScript> playersDamaged;
-    Hammer hammer;
     bool returning;
 
     private void Start()
     {
+        model = transform.GetChild(0).gameObject;
         playersDamaged = new HashSet<PlayerScript>();
         returning = false;
         
@@ -24,10 +26,15 @@ public class HammerProyectile : MonoBehaviour
         {
             PlayerScript targetPlayer = other.GetComponent<PlayerScript>();
             if (!playersDamaged.Contains(other.GetComponent<PlayerScript>()) && targetPlayer.team != player.team)
-            {                             
-                    targetPlayer.TakeDamage(hammer.damage);
-                    playersDamaged.Add(targetPlayer);             
+            {        
+                Debug.Log("Hammer hit player " + targetPlayer.name);
+                targetPlayer.TakeDamage(hammer.damage);
+                playersDamaged.Add(targetPlayer);             
             }
+        }
+        else 
+        {
+            Debug.Log("HammerProyectile collided with non-player object: " + other.name);
         }
     }
     void Move() 
@@ -42,8 +49,13 @@ public class HammerProyectile : MonoBehaviour
             playersDamaged.Clear();
             target = player.transform.position;
         }
-        transform.position = Vector3.MoveTowards(transform.position, target, 10 * Time.deltaTime);
-
+        if (returning)
+        {
+            target = player.transform.position;
+        }
+        transform.position = Vector3.MoveTowards(transform.position, target, hammer.speed * Time.deltaTime);
+        //para que gire
+        model.transform.Rotate(new Vector3(500 * Time.deltaTime,0, 0));
     }
     private void Update()
     {
